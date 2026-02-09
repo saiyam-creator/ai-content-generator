@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sai Tech - Instagram Content Generator ✨</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #0f0f23;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            background: linear-gradient(45deg, #667eea, #764ba2, #f093fb, #4facfe);
+            background-size: 400% 400%;
+            animation: gradientFlow 15s ease infinite;
+            opacity: 0.1;
+        }
+
+        @keyframes gradientFlow {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating particles */
+        .particle {
+            position: fixed;
+            width: 3px;
+            height: 3px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: float 20s infinite;
+            z-index: 1;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) translateX(0); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100vh) translateX(100px); opacity: 0; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 60px 20px 40px;
+            position: relative;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+            animation: fadeInDown 0.8s ease;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .logo-text {
+            font-size: 2.5em;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 1.2em;
+            animation: fadeIn 1s ease 0.3s both;
+        }
+
+        .sai-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            font-weight: 600;
+            animation: slideInRight 0.8s ease;
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* Cards */
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border-radius: 24px;
+            padding: 30px;
+            margin-bottom: 25px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+            animation: fadeInUp 0.6s ease both;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+            border-color: rgba(102, 126, 234, 0.3);
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card:nth-child(2) { animation-delay: 0.1s; }
+        .card:nth-child(3) { animation-delay: 0.2s; }
+        .card:nth-child(4) { animation-delay: 0.3s; }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .card-icon {
+            font-size: 24px;
+        }
+
+        .card-title {
+            font-size: 1.3em;
+            font-weight: 600;
+            color: white;
+        }
+
+        /* Form Elements */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            color: rgba(255, 255, 255, 0.9);
+            font-weight: 500;
+            margin-bottom: 10px;
+            font-size: 0.95em;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            padding: 14px 18px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 12px;
+            color: white;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            outline: none;
+        }
+
+        input::placeholder, textarea::placeholder {
+            color: rgba(255, 255, 255, 0.4);
+        }
+
+        input:focus, textarea:focus, select:focus {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.2);
+            transform: translateY(-2px);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .help-text {
+            font-size: 0.85em;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        /* Checkbox */
+        .checkbox-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .checkbox-group:hover {
+            background: rgba(255, 255, 255, 0.08);
+        }
+
+        .checkbox-group input[type="checkbox"] {
+            width: 22px;
+            height: 22px;
+            cursor: pointer;
+            accent-color: #667eea;
+        }
+
+        .checkbox-group label {
+            color: rgba(255, 255, 255, 0.9);
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 16px 32px;
+            border: none;
+            border-radius: 12px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1em;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.2);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            width: 100%;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(-1px);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none !important;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-download {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+            padding: 14px 28px;
+            box-shadow: 0 8px 25px rgba(245, 87, 108, 0.3);
+        }
+
+        .btn-download:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(245, 87, 108, 0.4);
+        }
+
+        /* Loading */
+        .loading {
+            display: none;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .loading.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .spinner-container {
+            position: relative;
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 30px;
+        }
+
+        .spinner {
+            width: 80px;
+            height: 80px;
+            border: 4px solid rgba(255, 255, 255, 0.1);
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-text {
+            color: white;
+            font-size: 1.3em;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .progress-text {
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 25px;
+        }
+
+        .progress-bar-container {
+            max-width: 500px;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin: 0 auto;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 1.5s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        /* Results */
+        .results {
+            display: none;
+        }
+
+        .results.active {
+            display: block;
+            animation: fadeIn 0.6s ease;
+        }
+
+        .download-section {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+            border: 1px solid rgba(102, 126, 234, 0.3);
+            padding: 40px;
+            border-radius: 24px;
+            text-align: center;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+        }
+
+        .download-section h3 {
+            color: white;
+            font-size: 1.8em;
+            margin-bottom: 15px;
+        }
+
+        .download-section p {
+            color: rgba(255, 255, 255, 0.7);
+            margin-bottom: 30px;
+        }
+
+        .download-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .result-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+            animation: slideInLeft 0.5s ease both;
+        }
+
+        .result-card:nth-child(even) {
+            animation: slideInRight 0.5s ease both;
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-50px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .result-card:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(102, 126, 234, 0.3);
+            transform: scale(1.02);
+        }
+
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .result-topic {
+            font-size: 1.5em;
+            font-weight: 600;
+            color: white;
+        }
+
+        .topic-badge {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 0.75em;
+            font-weight: 600;
+        }
+
+        .result-section {
+            margin-bottom: 25px;
+        }
+
+        .result-section h4 {
+            color: #667eea;
+            font-size: 1.1em;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .result-content {
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            border-radius: 12px;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+            white-space: pre-wrap;
+            max-height: 300px;
+            overflow-y: auto;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .result-content::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .result-content::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+        }
+
+        .result-content::-webkit-scrollbar-thumb {
+            background: rgba(102, 126, 234, 0.5);
+            border-radius: 10px;
+        }
+
+        .btn-copy {
+            background: linear-gradient(135deg, #28a745, #20c997);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .btn-copy:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(40, 167, 69, 0.3);
+        }
+
+        /* Messages */
+        .message {
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-bottom: 20px;
+            display: none;
+            animation: slideInDown 0.5s ease;
+        }
+
+        .message.active {
+            display: block;
+        }
+
+        .message.success {
+            background: rgba(40, 167, 69, 0.2);
+            border: 1px solid rgba(40, 167, 69, 0.3);
+            color: #28a745;
+        }
+
+        .message.error {
+            background: rgba(220, 53, 69, 0.2);
+            border: 1px solid rgba(220, 53, 69, 0.3);
+            color: #dc3545;
+        }
+
+        @keyframes slideInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 30px 20px;
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 0.95em;
+        }
+
+        .footer strong {
+            background: linear-gradient(135deg, #667eea, #f093fb);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .grid-2, .grid-3 {
+                grid-template-columns: 1fr;
+            }
+
+            .logo-text {
+                font-size: 1.8em;
+            }
+
+            .sai-badge {
+                position: static;
+                display: inline-block;
+                margin-top: 15px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .download-buttons {
+                flex-direction: column;
+            }
+        }
+
+        /* Select arrow custom */
+        select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='white' d='M6 9L1 4h10z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 15px center;
+            padding-right: 40px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-animation"></div>
+    
+    <!-- Floating Particles -->
+    <script>
+        for(let i = 0; i < 20; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 20 + 's';
+            particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+            document.body.appendChild(particle);
+        }
+    </script>
+
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="sai-badge">⚡ Sai Tech</div>
+            <div class="logo">
+                <div class="logo-icon">🎨</div>
+                <div class="logo-text">Instagram AI Generator</div>
+            </div>
+            <p>Create stunning content in seconds with AI power ✨</p>
+        </div>
+
+        <!-- Messages -->
+        <div class="message success" id="successMsg"></div>
+        <div class="message error" id="errorMsg"></div>
+
+        <!-- Input Section -->
+        <div id="inputSection">
+            <!-- Bulk Topics -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-icon">📝</span>
+                    <h2 class="card-title">Bulk Topics</h2>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Enter Topics (one per line or comma-separated)</label>
+                    <textarea id="topicsInput" placeholder="motivation&#10;fitness&#10;cooking&#10;travel"></textarea>
+                    <div class="help-text">💡 Add multiple topics to generate content in bulk!</div>
+                </div>
+            </div>
+
+            <!-- Content Settings -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-icon">⚙️</span>
+                    <h2 class="card-title">Content Settings</h2>
+                </div>
+                <div class="grid-3">
+                    <div class="form-group">
+                        <label class="form-label">🎭 Tone</label>
+                        <select id="toneSelect">
+                            <option value="professional">Professional</option>
+                            <option value="funny">Funny</option>
+                            <option value="inspiring" selected>Inspiring</option>
+                            <option value="serious">Serious</option>
+                            <option value="casual">Casual</option>
+                            <option value="storytelling">Storytelling</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">🌐 Language</label>
+                        <select id="languageSelect">
+                            <option value="hinglish" selected>Hinglish</option>
+                            <option value="hindi">Hindi</option>
+                            <option value="english">English</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">📊 Level</label>
+                        <select id="levelSelect">
+                            <option value="basic">Basic</option>
+                            <option value="intermediate" selected>Intermediate</option>
+                            <option value="advanced">Advanced</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="grid-2" style="margin-top: 20px;">
+                    <div class="form-group">
+                        <label class="form-label">⏱️ Duration</label>
+                        <select id="durationSelect">
+                            <option value="15">15 seconds</option>
+                            <option value="30" selected>30 seconds</option>
+                            <option value="45">45 seconds</option>
+                            <option value="60">60 seconds</option>
+                            <option value="90">90 seconds</option>
+                            <option value="120">2 minutes</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">📥 Export</label>
+                        <select id="exportFormat">
+                            <option value="pdf" selected>PDF Document</option>
+                            <option value="zip">ZIP File</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Series Mode -->
+            <div class="card">
+                <div class="card-header">
+                    <span class="card-icon">🎬</span>
+                    <h2 class="card-title">Series Mode</h2>
+                </div>
+                <div class="checkbox-group">
+
+                    <input type="checkbox" id="seriesCheckbox">
+
+                    <label>Enable multi-part series for all topics</label>
+                </div>
+                <div id="seriesOptions" style="display: none; margin-top: 20px;">
+                    <div class="form-group">
+                        <label class="form-label">📚 Parts per Topic</label>
+                        <select id="totalPartsSelect">
+                            <option value="2">2 Parts</option>
+                            <option value="3" selected>3 Parts</option>
+                            <option value="5">5 Parts</option>
+                            <option value="7">7 Parts</option>
+                            <option value="10">10 Parts</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Generate Button -->
+            <button class="btn btn-primary" id="generateBtn" onclick="generateBulkContent()">
+                <span style="position: relative; z-index: 1;">🚀 Generate All Content</span>
+            </button>
+        </div>
+
+        <!-- Loading -->
+        <div class="loading" id="loading">
+            <div class="spinner-container">
+                <div class="spinner"></div>
+            </div>
+            <div class="loading-text" id="loadingText">Creating magic... ✨</div>
+            <div class="progress-text" id="progressText">Initializing AI...</div>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+
+        <!-- Results -->
+        <div class="results" id="results">
+            <!-- Download Section -->
+            <div class="download-section">
+                <h3>📥 Download Your Content</h3>
+                <p>Professional content with Sai Tech watermark included!</p>
+                <div class="download-buttons">
+                    <button class="btn btn-download" onclick="downloadContent('pdf')">
+                        <span style="position: relative; z-index: 1;">📄 Download PDF</span>
+                    </button>
+                    <button class="btn btn-download" onclick="downloadContent('zip')">
+                        <span style="position: relative; z-index: 1;">📦 Download ZIP</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Results Container -->
+            <div id="resultsContainer"></div>
+
+            <!-- Actions -->
+            <div style="display: flex; gap: 15px; margin-top: 30px;">
+                <button class="btn btn-secondary" style="flex: 1;" onclick="resetForm()">
+                    <span style="position: relative; z-index: 1;">🔄 Create New Batch</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            ⚡ Powered by <strong>Sai Tech</strong> | AI Content Generator Pro
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js"></script>
+
+    <script>
+
+        document.addEventListener("DOMContentLoaded", () => {
+    const checkbox = document.getElementById("seriesCheckbox");
+    checkbox.addEventListener("change", toggleSeries);
+
+    // ensure correct initial state
+    toggleSeries();
+});
+
+        let generatedContent = [];
+
+     function toggleSeries() {
+    const checkbox = document.getElementById("seriesCheckbox");
+    const options = document.getElementById("seriesOptions");
+
+    if (!checkbox || !options) return;
+
+    options.style.display = checkbox.checked ? "block" : "none";
+}
+
+
+        async function generateBulkContent() {
+            const topicsInput = document.getElementById('topicsInput').value.trim();
+            
+            if (!topicsInput) {
+                showError('Please enter at least one topic!');
+                return;
+            }
+
+            let topics = topicsInput.includes('\n') 
+                ? topicsInput.split('\n').map(t => t.trim()).filter(t => t)
+                : topicsInput.split(',').map(t => t.trim()).filter(t => t);
+
+            if (topics.length === 0) {
+                showError('No valid topics found!');
+                return;
+            }
+
+            const settings = {
+                tone: document.getElementById('toneSelect').value,
+                language: document.getElementById('languageSelect').value,
+                level: document.getElementById('levelSelect').value,
+                duration: parseInt(document.getElementById('durationSelect').value),
+                seriesEnabled: document.getElementById('seriesCheckbox').checked,
+                totalParts: document.getElementById('seriesCheckbox').checked 
+                    ? parseInt(document.getElementById('totalPartsSelect').value) 
+                    : 1
+            };
+
+            generatedContent = [];
+            
+            document.getElementById('successMsg').classList.remove('active');
+            document.getElementById('errorMsg').classList.remove('active');
+            document.getElementById('inputSection').style.display = 'none';
+            document.getElementById('results').classList.remove('active');
+            document.getElementById('loading').classList.add('active');
+
+            const totalRequests = topics.length * settings.totalParts;
+            let completed = 0;
+
+            try {
+                for (let topic of topics) {
+                    for (let part = 1; part <= settings.totalParts; part++) {
+                        updateProgress(completed, totalRequests, `Processing: ${topic} (Part ${part}/${settings.totalParts})`);
+
+                        const requestData = {
+                            topic: topic,
+                            duration: settings.duration,
+                            level: settings.level,
+                            tone: settings.tone,
+                            language: settings.language,
+                            series: settings.seriesEnabled ? {
+                                enabled: true,
+                                totalParts: settings.totalParts,
+                                currentPart: part,
+                                previousContent: part > 1 ? generatedContent[generatedContent.length - 1].reel_script : ''
+                            } : { enabled: false }
+                        };
+
+                        const response = await fetch('http://localhost:5000/generate', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(requestData)
+                        });
+
+                        const data = await response.json();
+
+                        if (data.success) {
+                            generatedContent.push({
+                                topic: topic,
+                                part: part,
+                                totalParts: settings.totalParts,
+                                ...data
+                            });
+                            completed++;
+                        } else {
+                            throw new Error(data.error);
+                        }
+                    }
+                }
+
+                displayResults();
+                showSuccess(`✅ Successfully generated content for ${topics.length} topic(s)!`);
+                
+            } catch (error) {
+                console.error('Error:', error);
+                document.getElementById('loading').classList.remove('active');
+                document.getElementById('inputSection').style.display = 'block';
+                showError(error.message);
+            }
+        }
+
+        function displayResults() {
+            const container = document.getElementById('resultsContainer');
+            container.innerHTML = '';
+
+            generatedContent.forEach((content, index) => {
+                const partInfo = content.totalParts > 1 ? ` - Part ${content.part}/${content.totalParts}` : '';
+                
+                container.innerHTML += `
+                    <div class="result-card">
+                        <div class="result-header">
+                            <div class="result-topic">${content.topic}${partInfo}</div>
+                            <div class="topic-badge">#${index + 1}</div>
+                        </div>
+                        
+                        <div class="result-section">
+                            <h4>📌 Caption</h4>
+                            <div class="result-content">${escapeHtml(content.caption)}</div>
+                            <button class="btn-copy" onclick="copyText(\`${escapeForJs(content.caption)}\`)">📋 Copy</button>
+                        </div>
+
+                        <div class="result-section">
+                            <h4>🏷️ Hashtags</h4>
+                            <div class="result-content">${escapeHtml(content.hashtags)}</div>
+                            <button class="btn-copy" onclick="copyText(\`${escapeForJs(content.hashtags)}\`)">📋 Copy</button>
+                        </div>
+
+                        <div class="result-section">
+                            <h4>🎬 Reel Script</h4>
+                            <div class="result-content">${escapeHtml(content.reel_script)}</div>
+                            <button class="btn-copy" onclick="copyText(\`${escapeForJs(content.reel_script)}\`)">📋 Copy</button>
+                        </div>
+                    </div>
+                `;
+            });
+
+            document.getElementById('loading').classList.remove('active');
+            document.getElementById('results').classList.add('active');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function escapeForJs(text) {
+            return text.replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$/g, '\\$');
+        }
+
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showSuccess('✅ Copied to clipboard!');
+                setTimeout(() => {
+                    document.getElementById('successMsg').classList.remove('active');
+                }, 2000);
+            });
+        }
+
+        function updateProgress(current, total, message) {
+            const percent = Math.round((current / total) * 100);
+            document.getElementById('progressBar').style.width = percent + '%';
+            document.getElementById('progressText').textContent = message;
+        }
+
+        async function downloadContent(format) {
+            if (format === 'pdf') {
+                await downloadPDF();
+            } else {
+                await downloadZIP();
+            }
+        }
+
+        async function downloadPDF() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            let yPos = 20;
+            const pageHeight = doc.internal.pageSize.height;
+            const margin = 20;
+            
+            // Header
+            doc.setFontSize(20);
+            doc.setTextColor(102, 126, 234);
+            doc.text('⚡ Sai Tech', 105, 15, { align: 'center' });
+            doc.setFontSize(10);
+            doc.setTextColor(100, 100, 100);
+            doc.text('AI Instagram Content Generator', 105, 22, { align: 'center' });
+            doc.setDrawColor(102, 126, 234);
+            doc.line(20, 25, 190, 25);
+            
+            yPos = 35;
+
+            generatedContent.forEach((content, index) => {
+                const partInfo = content.totalParts > 1 ? ` (Part ${content.part}/${content.totalParts})` : '';
+                
+                if (yPos > pageHeight - 60) {
+                    doc.addPage();
+                    yPos = 20;
+                }
+                
+                doc.setFontSize(14);
+                doc.setTextColor(102, 126, 234);
+                doc.text(`${index + 1}. ${content.topic}${partInfo}`, margin, yPos);
+                yPos += 10;
+                
+                doc.setFontSize(11);
+                doc.setTextColor(0, 0, 0);
+                doc.text('Caption:', margin, yPos);
+                yPos += 6;
+                doc.setFontSize(9);
+                const captionLines = doc.splitTextToSize(content.caption, 170);
+                doc.text(captionLines, margin + 5, yPos);
+                yPos += (captionLines.length * 5) + 8;
+                
+                if (yPos > pageHeight - 40) {
+                    doc.addPage();
+                    yPos = 20;
+                }
+                doc.setFontSize(11);
+                doc.setTextColor(0, 0, 0);
+                doc.text('Hashtags:', margin, yPos);
+                yPos += 6;
+                doc.setFontSize(9);
+                const hashtagLines = doc.splitTextToSize(content.hashtags, 170);
+                doc.text(hashtagLines, margin + 5, yPos);
+                yPos += (hashtagLines.length * 5) + 8;
+                
+                if (yPos > pageHeight - 60) {
+                    doc.addPage();
+                    yPos = 20;
+                }
+                doc.setFontSize(11);
+                doc.setTextColor(0, 0, 0);
+                doc.text('Reel Script:', margin, yPos);
+                yPos += 6;
+                doc.setFontSize(8);
+                const scriptLines = doc.splitTextToSize(content.reel_script, 170);
+                doc.text(scriptLines, margin + 5, yPos);
+                yPos += (scriptLines.length * 4) + 12;
+                
+                if (index < generatedContent.length - 1) {
+                    doc.setDrawColor(200, 200, 200);
+                    doc.line(margin, yPos, 190, yPos);
+                    yPos += 10;
+                }
+            });
+            
+            const totalPages = doc.internal.getNumberOfPages();
+            doc.setPage(totalPages);
+            doc.setFontSize(9);
+            doc.setTextColor(102, 126, 234);
+            doc.text('⚡ Generated by Sai Tech - AI Content Generator', 105, pageHeight - 10, { align: 'center' });
+            
+            doc.save('instagram-content-saitech.pdf');
+            showSuccess('✅ PDF Downloaded!');
+        }
+
+        async function downloadZIP() {
+            const zip = new JSZip();
+            
+            zip.file('README.txt', `⚡ SAI TECH - Instagram Content Pack
+═══════════════════════════════════════════
+
+Generated: ${new Date().toLocaleString()}
+Total Items: ${generatedContent.length}
+
+This content pack was created using Sai Tech's
+AI Instagram Content Generator.
+
+Visit us: www.saitech.com
+
+⚡ Powered by Sai Tech
+═══════════════════════════════════════════`);
+            
+            generatedContent.forEach((content, index) => {
+                const partInfo = content.totalParts > 1 ? `-Part${content.part}of${content.totalParts}` : '';
+                const filename = `${index + 1}-${content.topic.replace(/[^a-z0-9]/gi, '-')}${partInfo}`;
+                
+                const fileContent = `
+═══════════════════════════════════════════
+⚡ SAI TECH - Instagram Content Generator
+═══════════════════════════════════════════
+
+Topic: ${content.topic}${content.totalParts > 1 ? ` (Part ${content.part}/${content.totalParts})` : ''}
+Generated: ${new Date().toLocaleString()}
+
+───────────────────────────────────────────
+📌 CAPTION
+───────────────────────────────────────────
+
+${content.caption}
+
+───────────────────────────────────────────
+🏷️ HASHTAGS
+───────────────────────────────────────────
+
+${content.hashtags}
+
+───────────────────────────────────────────
+🎬 REEL SCRIPT
+───────────────────────────────────────────
+
+${content.reel_script}
+
+═══════════════════════════════════════════
+⚡ Powered by Sai Tech | www.saitech.com
+═══════════════════════════════════════════
+`;
+                
+                zip.file(`${filename}.txt`, fileContent);
+            });
+            
+            const blob = await zip.generateAsync({ type: 'blob' });
+            saveAs(blob, 'instagram-content-saitech.zip');
+            showSuccess('✅ ZIP Downloaded!');
+        }
+
+        function resetForm() {
+            document.getElementById('topicsInput').value = '';
+            document.getElementById('toneSelect').value = 'inspiring';
+            document.getElementById('languageSelect').value = 'hinglish';
+            document.getElementById('levelSelect').value = 'intermediate';
+            document.getElementById('durationSelect').value = '30';
+            document.getElementById('seriesCheckbox').checked = false;
+            toggleSeries();
+            
+            generatedContent = [];
+            
+            document.getElementById('results').classList.remove('active');
+            document.getElementById('inputSection').style.display = 'block';
+            document.getElementById('successMsg').classList.remove('active');
+            document.getElementById('topicsInput').focus();
+        }
+
+        function showError(message) {
+            const errorMsg = document.getElementById('errorMsg');
+            errorMsg.textContent = '❌ ' + message;
+            errorMsg.classList.add('active');
+            setTimeout(() => {
+                errorMsg.classList.remove('active');
+            }, 5000);
+        }
+
+        function showSuccess(message) {
+            const successMsg = document.getElementById('successMsg');
+            successMsg.textContent = message;
+            successMsg.classList.add('active');
+        }
+    </script>
+</body>
+</html>
